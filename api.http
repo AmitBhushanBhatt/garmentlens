@@ -1,0 +1,31 @@
+### GarmentLens — API Scratch Pad
+### Requires the REST Client extension (humao.rest-client)
+### Select an environment: "local" via Cmd/Ctrl+Shift+P > REST Client: Switch Environment
+
+@baseUrl = {{$dotenv baseUrl}}
+
+### ─── List all garments ─────────────────────────────────
+GET http://localhost:3001/garments
+Accept: application/json
+
+###
+
+### ─── Override classification ────────────────────────────
+# Replace <id> with a real garment id from the GET response above
+PATCH http://localhost:3001/garments/<id>
+Content-Type: application/json
+
+{
+  "type": "coat",
+  "damage": "missing button",
+  "material": "wool",
+  "complexity": "low"
+}
+
+###
+
+### NOTE: File upload (POST /upload) must be done via the UI
+### or with curl, as REST Client does not support multipart/form-data
+### curl example:
+###   curl -X POST http://localhost:3001/upload \
+###        -F "image=@/path/to/photo.jpg"

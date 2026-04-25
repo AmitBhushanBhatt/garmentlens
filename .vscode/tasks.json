@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install: Backend",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "group": "build",
+      "presentation": {
+        "group": "install",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Install: Frontend",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": "build",
+      "presentation": {
+        "group": "install",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Install: All",
+      "dependsOn": ["Install: Backend", "Install: Frontend"],
+      "dependsOrder": "parallel",
+      "group": "build",
+      "runOptions": { "runOn": "folderOpen" }
+    },
+    {
+      "label": "Dev: Backend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "group": "test",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^(.*)$", "message": 1 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*GarmentLens backend.*",
+          "endsPattern": "^.*running on.*"
+        }
+      },
+      "presentation": {
+        "label": "Backend",
+        "group": "devservers",
+        "panel": "dedicated",
+        "reveal": "always",
+        "close": false
+      }
+    },
+    {
+      "label": "Dev: Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": "test",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^(.*)$", "message": 1 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*VITE.*",
+          "endsPattern": "^.*Local:.*"
+        }
+      },
+      "presentation": {
+        "label": "Frontend",
+        "group": "devservers",
+        "panel": "dedicated",
+        "reveal": "always",
+        "close": false
+      }
+    },
+    {
+      "label": "Dev: All",
+      "dependsOn": ["Dev: Backend", "Dev: Frontend"],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": { "reveal": "always" }
+    }
+  ]
+}

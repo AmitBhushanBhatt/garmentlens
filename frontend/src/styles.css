@@ -1,0 +1,318 @@
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --ink:       #1a1612;
+  --paper:     #f5f0e8;
+  --cream:     #ede7d9;
+  --tan:       #c9b99a;
+  --rust:      #b5451b;
+  --rust-dark: #8f3414;
+  --muted:     #7a6e62;
+  --border:    #d4c9b8;
+  --card-bg:   #faf7f2;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body:    "DM Sans", sans-serif;
+  --font-mono:    "DM Mono", "Courier New", monospace;
+
+  --radius: 4px;
+  --shadow: 0 2px 8px rgba(26,22,18,0.10);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── App Shell ──────────────────────────────────────────────── */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.header {
+  padding: 40px 0 28px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ── Main Layout ─────────────────────────────────────────────── */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ── Upload Zone ─────────────────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed var(--tan);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--card-bg);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.upload-zone:hover,
+.upload-zone.dragging {
+  border-color: var(--rust);
+  background: #fff9f6;
+}
+
+.upload-zone.loading {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.upload-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: var(--rust);
+}
+
+.upload-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.upload-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+
+.upload-error {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--rust);
+  font-weight: 500;
+}
+
+/* ── List Header ─────────────────────────────────────────────── */
+.list-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.list-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.count-badge {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.server-error {
+  color: var(--rust);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+/* ── Garment List ─────────────────────────────────────────────── */
+.garment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 32px 0;
+  letter-spacing: 0.04em;
+}
+
+/* ── Garment Card ─────────────────────────────────────────────── */
+.garment-card {
+  display: flex;
+  gap: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.garment-image-wrap {
+  flex-shrink: 0;
+  width: 120px;
+  background: var(--cream);
+}
+
+.garment-image {
+  width: 120px;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.garment-info {
+  flex: 1;
+  padding: 16px 16px 16px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.garment-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ── Field Rows ───────────────────────────────────────────────── */
+.garment-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  min-width: 76px;
+}
+
+.field-value {
+  font-size: 0.88rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.field-input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.field-input:focus {
+  border-color: var(--rust);
+}
+
+/* ── Card Actions ─────────────────────────────────────────────── */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-edit {
+  background: transparent;
+  border-color: var(--tan);
+  color: var(--muted);
+}
+
+.btn-edit:hover:not(:disabled) {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.btn-save {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+}
+
+.btn-cancel {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.btn-cancel:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.card-error {
+  font-size: 0.8rem;
+  color: var(--rust);
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .garment-card { flex-direction: column; }
+  .garment-image-wrap { width: 100%; }
+  .garment-image { width: 100%; height: 180px; }
+  .garment-info { padding: 14px; }
+}

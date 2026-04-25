@@ -1,0 +1,23 @@
+{
+  "recommendations": [
+    // JavaScript / TypeScript
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+
+    // React / JSX
+    "dsznajder.es7-react-js-snippets",
+
+    // Node / backend
+    "christian-kohler.npm-intellisense",
+    "eg2.vscode-npm-script",
+
+    // REST testing (replaces Postman for quick checks)
+    "humao.rest-client",
+
+    // Git
+    "eamodio.gitlens",
+
+    // File management
+    "editorconfig.editorconfig"
+  ]
+}
